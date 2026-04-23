@@ -201,17 +201,48 @@ nav.scrolled .hamburger span{background:var(--forest);}
 .btn-outline:hover{background:rgba(255,255,255,0.1);border-color:var(--white);}
 .hero-stats{
   position:absolute;bottom:0;left:0;right:0;
-  background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);
-  border-top:1px solid rgba(255,255,255,0.15);
+  background:linear-gradient(to right, rgba(10,30,20,0.92), rgba(15,40,28,0.96), rgba(10,30,20,0.92));
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-top:1px solid rgba(201,162,39,0.35);
   display:grid;grid-template-columns:repeat(4,1fr);
-  padding:20px 8%;z-index:2;
+  padding:0 8%;z-index:2;
+  box-shadow:0 -8px 40px rgba(0,0,0,0.3);
 }
-.stat-item{text-align:center;padding:8px;}
+.stat-item{
+  text-align:center;padding:26px 16px;
+  position:relative;
+  transition:background 0.35s ease;
+}
+.stat-item:not(:last-child)::after{
+  content:'';position:absolute;right:0;top:25%;height:50%;
+  width:1px;background:linear-gradient(to bottom, transparent, rgba(201,162,39,0.4), transparent);
+}
+.stat-item:hover{background:rgba(201,162,39,0.06);}
+.stat-item::before{
+  content:'';display:block;width:20px;height:1px;
+  background:var(--gold);margin:0 auto 10px;
+  opacity:0.7;
+  transition:width 0.3s ease;
+}
+.stat-item:hover::before{width:36px;opacity:1;}
 .stat-num{
   font-family:'Cormorant Garamond',serif;
-  font-size:36px;font-weight:700;color:var(--gold);display:block;
+  font-size:44px;font-weight:600;
+  color:var(--gold);display:block;
+  line-height:1;margin-bottom:8px;
+  text-shadow:0 0 30px rgba(201,162,39,0.4);
+  letter-spacing:-1px;
 }
-.stat-label{font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;}
+.stat-suffix{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:400;color:rgba(201,162,39,0.75);
+  display:block;margin-bottom:6px;letter-spacing:1px;
+}
+.stat-label{
+  font-size:10px;color:rgba(255,255,255,0.55);
+  letter-spacing:3px;text-transform:uppercase;
+  font-weight:400;font-family:'Jost',sans-serif;
+}
 .slide-dots{
   position:absolute;bottom:80px;right:8%;z-index:5;
   display:flex;flex-direction:column;gap:8px;
@@ -740,7 +771,9 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
   section{padding:70px 5%;}
   .about-grid,.doctor-grid,.contact-grid{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr 1fr;}
-  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .hero-stats{grid-template-columns:repeat(2,1fr);padding:0 5%;}
+  .stat-item:nth-child(2)::after{display:none;}
+  .stat-item:nth-child(3)::after{display:none;}
   .gallery-grid{grid-template-columns:repeat(2,1fr);}
   .gallery-item:nth-child(1){grid-column:span 2;}
   .gallery-item:nth-child(5){grid-column:span 2;}
@@ -783,9 +816,10 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
   .hero-subtitle{font-size:14px;margin-bottom:24px;}
   .hero-btns{gap:10px;}
   .btn-primary,.btn-outline{padding:12px 22px;font-size:12px;}
-  .hero-stats{grid-template-columns:1fr 1fr;padding:14px 4%;}
-  .stat-num{font-size:26px;}
-  .stat-label{font-size:10px;}
+  .hero-stats{grid-template-columns:1fr 1fr;padding:0 4%;}
+  .stat-num{font-size:28px;}
+  .stat-label{font-size:9px;}
+  .stat-item{padding:18px 8px;}
   .slide-dots{bottom:100px;right:4%;}
 
   /* About */
@@ -914,10 +948,10 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
     </div>
   </div>
   <div class="hero-stats">
-    <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-label">Years Experience</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="95">0</span><span class="stat-label">K+ Happy Patients</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="8">0</span><span class="stat-label">Therapies Available</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="34">0</span><span class="stat-label">Awards Won</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-suffix">+ Yrs</span><span class="stat-label">Healing Experience</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="95">0</span><span class="stat-suffix">K+</span><span class="stat-label">Happy Patients</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="8">0</span><span class="stat-suffix">+</span><span class="stat-label">Ancient Therapies</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="34">0</span><span class="stat-suffix">+</span><span class="stat-label">Awards & Recognition</span></div>
   </div>
   <div class="slide-dots">
     <div class="dot active" onclick="goToSlide(0)"></div>
