@@ -201,48 +201,17 @@ nav.scrolled .hamburger span{background:var(--forest);}
 .btn-outline:hover{background:rgba(255,255,255,0.1);border-color:var(--white);}
 .hero-stats{
   position:absolute;bottom:0;left:0;right:0;
-  background:linear-gradient(to right, rgba(10,30,20,0.92), rgba(15,40,28,0.96), rgba(10,30,20,0.92));
-  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
-  border-top:1px solid rgba(201,162,39,0.35);
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,0.15);
   display:grid;grid-template-columns:repeat(4,1fr);
-  padding:0 8%;z-index:2;
-  box-shadow:0 -8px 40px rgba(0,0,0,0.3);
+  padding:20px 8%;z-index:2;
 }
-.stat-item{
-  text-align:center;padding:26px 16px;
-  position:relative;
-  transition:background 0.35s ease;
-}
-.stat-item:not(:last-child)::after{
-  content:'';position:absolute;right:0;top:25%;height:50%;
-  width:1px;background:linear-gradient(to bottom, transparent, rgba(201,162,39,0.4), transparent);
-}
-.stat-item:hover{background:rgba(201,162,39,0.06);}
-.stat-item::before{
-  content:'';display:block;width:20px;height:1px;
-  background:var(--gold);margin:0 auto 10px;
-  opacity:0.7;
-  transition:width 0.3s ease;
-}
-.stat-item:hover::before{width:36px;opacity:1;}
+.stat-item{text-align:center;padding:8px;}
 .stat-num{
   font-family:'Cormorant Garamond',serif;
-  font-size:44px;font-weight:600;
-  color:var(--gold);display:block;
-  line-height:1;margin-bottom:8px;
-  text-shadow:0 0 30px rgba(201,162,39,0.4);
-  letter-spacing:-1px;
+  font-size:36px;font-weight:700;color:var(--gold);display:block;
 }
-.stat-suffix{
-  font-family:'Cormorant Garamond',serif;
-  font-size:18px;font-weight:400;color:rgba(201,162,39,0.75);
-  display:block;margin-bottom:6px;letter-spacing:1px;
-}
-.stat-label{
-  font-size:10px;color:rgba(255,255,255,0.55);
-  letter-spacing:3px;text-transform:uppercase;
-  font-weight:400;font-family:'Jost',sans-serif;
-}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;}
 .slide-dots{
   position:absolute;bottom:80px;right:8%;z-index:5;
   display:flex;flex-direction:column;gap:8px;
@@ -707,47 +676,8 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
 }
 .fab-whatsapp:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,0.6);}
 @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-
-/* ====== FLOATING CALL BUTTON ====== */
-.fab-call{
-  position:fixed;bottom:100px;right:30px;z-index:999;
-  display:flex;align-items:center;gap:0;
-  text-decoration:none;
-  filter:drop-shadow(0 4px 16px rgba(27,67,50,0.35));
-  transition:all 0.3s;
-}
-.fab-call-icon{
-  width:56px;height:56px;border-radius:50%;
-  background:var(--forest);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--white);font-size:22px;flex-shrink:0;
-  transition:all 0.3s;
-  animation:callPulse 2.4s ease infinite;
-  position:relative;z-index:1;
-}
-.fab-call-icon::before{
-  content:'';position:absolute;inset:-6px;border-radius:50%;
-  border:2px solid var(--forest);opacity:0;
-  animation:callRing 2.4s ease infinite;
-}
-@keyframes callPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-@keyframes callRing{0%{transform:scale(0.9);opacity:0.6;}100%{transform:scale(1.5);opacity:0;}}
-.fab-call-label{
-  background:var(--forest);color:var(--white);
-  font-size:12px;font-weight:500;letter-spacing:0.5px;
-  padding:6px 14px 6px 20px;border-radius:0 30px 30px 0;
-  margin-left:-12px;white-space:nowrap;
-  max-width:0;overflow:hidden;opacity:0;
-  transition:max-width 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
-  padding-left:0;
-}
-.fab-call:hover .fab-call-label{
-  max-width:180px;opacity:1;padding:6px 14px 6px 20px;
-}
-.fab-call:hover .fab-call-icon{background:var(--gold);color:var(--forest);}
-
 .scroll-top{
-  position:fixed;bottom:168px;right:30px;z-index:999;
+  position:fixed;bottom:98px;right:30px;z-index:999;
   width:44px;height:44px;border-radius:50%;
   background:var(--forest);color:var(--white);
   display:flex;align-items:center;justify-content:center;
@@ -766,123 +696,28 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
 .reveal-right{opacity:0;transform:translateX(40px);transition:all 0.7s ease;}
 .reveal-right.visible{opacity:1;transform:translateX(0);}
 
-/* ====== RESPONSIVE — TABLET (≤900px) ====== */
+/* ====== RESPONSIVE ====== */
 @media(max-width:900px){
-  section{padding:70px 5%;}
-  .about-grid,.doctor-grid,.contact-grid{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  .hero-stats{grid-template-columns:repeat(2,1fr);padding:0 5%;}
-  .stat-item:nth-child(2)::after{display:none;}
-  .stat-item:nth-child(3)::after{display:none;}
+  .about-grid,.doctor-grid,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
   .gallery-grid{grid-template-columns:repeat(2,1fr);}
   .gallery-item:nth-child(1){grid-column:span 2;}
   .gallery-item:nth-child(5){grid-column:span 2;}
   .about-img-float{display:none;}
   .about-badge-floating{display:none;}
-  .about-img-main{height:320px;}
   .doctor-img-wrap{text-align:center;}
-  .doctor-img{width:240px;height:300px;}
   nav{padding:14px 4%;}
-  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--white);padding:20px 5%;box-shadow:0 10px 30px rgba(0,0,0,0.1);gap:4px;}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--white);padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);}
   .nav-links.open{display:flex;}
-  .nav-links li{border-bottom:1px solid var(--border);}
-  .nav-links li:last-child{border:none;padding-top:8px;}
-  .nav-links a{color:var(--text-dark)!important;font-size:14px;padding:10px 0;display:block;}
   .hamburger{display:block;}
   .dosha-tips{grid-template-columns:1fr;}
   .doctor-expertise{grid-template-columns:1fr;}
-  .therapy-header{flex-direction:column;align-items:flex-start;gap:16px;}
-  .quiz-container{padding:32px 24px;}
-  .dp-tips{grid-template-columns:1fr;}
-  .tool-card{padding:28px 24px;}
-  .contact-grid{gap:40px;}
-  .map-wrap{height:300px;}
 }
-
-/* ====== RESPONSIVE — MOBILE (≤600px) ====== */
 @media(max-width:600px){
-  /* Layout */
-  section{padding:56px 4%;}
-  #about,#quiz-section,#tools,#contact{padding:56px 4%;}
-
-  /* Nav */
-  nav{padding:12px 4%;}
-  .nav-logo-text{font-size:18px;}
-
-  /* Hero */
-  #hero{height:100svh;min-height:560px;}
-  .hero-content{padding:0 5%;padding-top:80px;}
-  .hero-title{font-size:clamp(34px,9vw,52px);margin-bottom:14px;}
-  .hero-subtitle{font-size:14px;margin-bottom:24px;}
-  .hero-btns{gap:10px;}
-  .btn-primary,.btn-outline{padding:12px 22px;font-size:12px;}
-  .hero-stats{grid-template-columns:1fr 1fr;padding:0 4%;}
-  .stat-num{font-size:28px;}
-  .stat-label{font-size:9px;}
-  .stat-item{padding:18px 8px;}
-  .slide-dots{bottom:100px;right:4%;}
-
-  /* About */
-  .about-img-main{height:240px;border-radius:12px;}
-  .about-content{padding:0;}
-  .highlight-list li{font-size:14px;}
-
-  /* Therapies */
-  .therapy-grid{grid-template-columns:1fr;}
-  .therapy-img{height:180px;}
-  .therapy-name{font-size:20px;}
-
-  /* Doctor */
-  .doctor-img{width:200px;height:250px;}
-  .doctor-name{font-size:32px;}
-  .doctor-expertise{grid-template-columns:1fr;}
-
-  /* Quiz */
-  .quiz-container{padding:24px 16px;border-radius:16px;margin-top:30px;}
-  .quiz-question{font-size:19px;}
-  .quiz-option{padding:13px 14px;gap:10px;}
-  .quiz-option-text{font-size:14px;}
-  .quiz-btn{padding:11px 20px;font-size:12px;}
-  .dosha-name{font-size:38px;}
-  .dosha-tips{grid-template-columns:1fr;}
-  .dosha-result-card{padding:28px 20px;}
-
-  /* Tools */
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
   .tools-grid{grid-template-columns:1fr;}
-  .tool-card{padding:24px 16px;border-radius:16px;}
-  .tool-title{font-size:22px;}
-  .dp-tips{grid-template-columns:1fr;}
-  .tool-result-value{font-size:26px;}
-
-  /* Testimonials */
-  .testimonial-card{min-width:calc(100vw - 48px);padding:24px 20px;}
-  .testi-text{font-size:14px;}
-
-  /* Gallery */
-  .gallery-grid{grid-template-columns:1fr 1fr;gap:8px;}
-  .gallery-item:nth-child(1){grid-column:span 2;}
-  .gallery-item:nth-child(5){grid-column:span 2;}
-
-  /* Contact */
-  .contact-item{gap:12px;}
-  .contact-icon{width:40px;height:40px;font-size:15px;border-radius:10px;}
-  .contact-value{font-size:14px;}
-  .map-wrap{height:240px;}
-
-  /* Footer */
-  .footer-grid{grid-template-columns:1fr;gap:32px;}
-  .footer-bottom{flex-direction:column;text-align:center;}
-
-  /* Floating buttons — smaller on mobile */
-  .fab-whatsapp{width:50px;height:50px;font-size:20px;bottom:24px;right:20px;}
-  .fab-call{bottom:86px;right:20px;}
-  .fab-call-icon{width:50px;height:50px;font-size:19px;}
-  .fab-call-label{display:none;}
-  .scroll-top{width:40px;height:40px;font-size:14px;bottom:150px;right:20px;}
-
-  /* Section text */
-  .section-title{font-size:clamp(26px,7vw,38px);}
-  .section-desc{font-size:15px;}
+  .testimonial-card{min-width:280px;}
 }
 </style>
 </head>
@@ -948,10 +783,10 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
     </div>
   </div>
   <div class="hero-stats">
-    <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-suffix">+ Yrs</span><span class="stat-label">Healing Experience</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="95">0</span><span class="stat-suffix">K+</span><span class="stat-label">Happy Patients</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="8">0</span><span class="stat-suffix">+</span><span class="stat-label">Ancient Therapies</span></div>
-    <div class="stat-item"><span class="stat-num" data-count="34">0</span><span class="stat-suffix">+</span><span class="stat-label">Awards & Recognition</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="10">0</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="95">0</span><span class="stat-label">K+ Happy Patients</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="8">0</span><span class="stat-label">Therapies Available</span></div>
+    <div class="stat-item"><span class="stat-num" data-count="34">0</span><span class="stat-label">Awards Won</span></div>
   </div>
   <div class="slide-dots">
     <div class="dot active" onclick="goToSlide(0)"></div>
@@ -1164,300 +999,6 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
   </div>
 </section>
 
-<!-- ====== THERAPY GALLERY CAROUSEL ====== -->
-<section id="therapy-gallery" style="background:var(--cream);padding:80px 5%;overflow:hidden;">
-  <div class="text-center reveal" style="margin-bottom:56px;">
-    <div class="section-badge">Visual Journey</div>
-    <h2 class="section-title">Our <span>Healing</span> Sanctuary</h2>
-    <p class="section-desc" style="margin:0 auto;margin-top:12px;">A glimpse into our sacred space — where ancient wisdom meets compassionate care.</p>
-  </div>
-
-  <!-- Carousel Track Wrapper -->
-  <div class="tg-outer">
-    <div class="tg-track" id="tgTrack">
-
-      <!-- 15 Ayurvedic / wellness images (320×350) -->
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Ayurvedic oil therapy" loading="lazy">
-        <div class="tg-label"><i class="fas fa-leaf"></i> Abhyanga Oil Massage</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Shirodhara therapy" loading="lazy">
-        <div class="tg-label"><i class="fas fa-tint"></i> Shirodhara</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Spa herbal treatment" loading="lazy">
-        <div class="tg-label"><i class="fas fa-spa"></i> Herbal Treatment</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Panchakarma detox" loading="lazy">
-        <div class="tg-label"><i class="fas fa-fire-flame-simple"></i> Panchakarma Detox</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Nature healing" loading="lazy">
-        <div class="tg-label"><i class="fas fa-seedling"></i> Nature & Healing</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Yoga wellness" loading="lazy">
-        <div class="tg-label"><i class="fas fa-person-walking"></i> Yoga & Wellness</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Herbal medicine" loading="lazy">
-        <div class="tg-label"><i class="fas fa-mortar-pestle"></i> Herbal Medicine</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1556228720-da2e8e406b44?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Relaxation therapy" loading="lazy">
-        <div class="tg-label"><i class="fas fa-wind"></i> Relaxation Therapy</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Eye care" loading="lazy">
-        <div class="tg-label"><i class="fas fa-eye"></i> Netra Tarpan</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1600334894905-9ee8f2b8b8a3?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Body treatment" loading="lazy">
-        <div class="tg-label"><i class="fas fa-hand-holding-heart"></i> Body Purification</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Meditation space" loading="lazy">
-        <div class="tg-label"><i class="fas fa-om"></i> Meditation Space</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1600618528240-fb9fc964b853?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Clinic ambience" loading="lazy">
-        <div class="tg-label"><i class="fas fa-clinic-medical"></i> Our Clinic</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Ayurvedic herbs" loading="lazy">
-        <div class="tg-label"><i class="fas fa-leaf"></i> Sacred Herbs</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Wellness consultation" loading="lazy">
-        <div class="tg-label"><i class="fas fa-user-doctor"></i> Consultation</div>
-      </div>
-
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1559181567-c3190e0f2e7e?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Ayurvedic ingredients" loading="lazy">
-        <div class="tg-label"><i class="fas fa-flask"></i> Natural Ingredients</div>
-      </div>
-
-      <!-- Duplicate set for seamless infinite loop -->
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Ayurvedic oil therapy" loading="lazy">
-        <div class="tg-label"><i class="fas fa-leaf"></i> Abhyanga Oil Massage</div>
-      </div>
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Shirodhara therapy" loading="lazy">
-        <div class="tg-label"><i class="fas fa-tint"></i> Shirodhara</div>
-      </div>
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Spa herbal treatment" loading="lazy">
-        <div class="tg-label"><i class="fas fa-spa"></i> Herbal Treatment</div>
-      </div>
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Panchakarma detox" loading="lazy">
-        <div class="tg-label"><i class="fas fa-fire-flame-simple"></i> Panchakarma Detox</div>
-      </div>
-      <div class="tg-frame">
-        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=640&q=80&auto=format&fit=crop&w=320&h=350" alt="Nature healing" loading="lazy">
-        <div class="tg-label"><i class="fas fa-seedling"></i> Nature & Healing</div>
-      </div>
-
-    </div><!-- end tg-track -->
-
-    <!-- Gradient fade edges -->
-    <div class="tg-fade-left"></div>
-    <div class="tg-fade-right"></div>
-  </div><!-- end tg-outer -->
-
-  <!-- Manual dot nav -->
-  <div class="tg-dots" id="tgDots"></div>
-</section>
-
-<style>
-/* ── Gallery Carousel ── */
-#therapy-gallery { position: relative; }
-
-.tg-outer {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-}
-
-.tg-track {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: tgScroll 38s linear infinite;
-  will-change: transform;
-}
-.tg-track:hover { animation-play-state: paused; }
-
-@keyframes tgScroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(calc(-1 * (320px + 24px) * 15)); }
-}
-
-.tg-frame {
-  width: 320px;
-  height: 350px;
-  flex-shrink: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-  box-shadow: 0 8px 32px rgba(27,67,50,0.10);
-  border: 2px solid var(--border);
-  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
-              box-shadow 0.35s,
-              border-color 0.35s;
-}
-.tg-frame:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 24px 56px rgba(27,67,50,0.18);
-  border-color: var(--gold);
-  z-index: 2;
-}
-
-.tg-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s ease;
-}
-.tg-frame:hover img { transform: scale(1.08); }
-
-/* Label ribbon at bottom */
-.tg-label {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(27,67,50,0.88));
-  color: var(--cream);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 1.5px;
-  padding: 36px 18px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.35s, transform 0.35s;
-}
-.tg-frame:hover .tg-label {
-  opacity: 1;
-  transform: translateY(0);
-}
-.tg-label i { color: var(--gold); font-size: 13px; }
-
-/* Soft gradient fades on sides */
-.tg-fade-left,
-.tg-fade-right {
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 100px;
-  pointer-events: none;
-  z-index: 3;
-}
-.tg-fade-left {
-  left: 0;
-  background: linear-gradient(to right, var(--cream), transparent);
-}
-.tg-fade-right {
-  right: 0;
-  background: linear-gradient(to left, var(--cream), transparent);
-}
-
-/* Dot nav */
-.tg-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 32px;
-}
-.tg-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--border);
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s;
-  padding: 0;
-}
-.tg-dot.active {
-  background: var(--gold);
-  transform: scale(1.5);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .tg-frame { width: 260px; height: 290px; }
-  @keyframes tgScroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(calc(-1 * (260px + 24px) * 15)); }
-  }
-  .tg-fade-left, .tg-fade-right { width: 48px; }
-}
-</style>
-
-<script>
-/* ── Therapy Gallery: dot nav synced to scroll animation ── */
-(function(){
-  const track   = document.getElementById('tgTrack');
-  const dotsWrap = document.getElementById('tgDots');
-  const total   = 15;
-
-  // Build dots
-  for(let i = 0; i < total; i++){
-    const btn = document.createElement('button');
-    btn.className = 'tg-dot' + (i === 0 ? ' active' : '');
-    btn.setAttribute('aria-label', 'Go to image ' + (i+1));
-    btn.addEventListener('click', () => jumpTo(i));
-    dotsWrap.appendChild(btn);
-  }
-
-  // Active dot tracking — cycle every (38s / 15) ≈ 2.53 s per frame
-  const interval = 38000 / total;
-  let current = 0;
-  const dotEls = dotsWrap.querySelectorAll('.tg-dot');
-
-  function setActive(idx){
-    dotEls[current].classList.remove('active');
-    current = idx % total;
-    dotEls[current].classList.add('active');
-  }
-
-  setInterval(() => setActive(current + 1), interval);
-
-  // Jump: pause animation, shift track, restart
-  function jumpTo(idx){
-    const frameW = window.innerWidth <= 768 ? 260 : 320;
-    const gap    = 24;
-    const offset = idx * (frameW + gap);
-    track.style.animationPlayState = 'paused';
-    track.style.transform = 'translateX(-' + offset + 'px)';
-    setActive(idx);
-    setTimeout(() => {
-      track.style.transform = '';
-      track.style.animationPlayState = 'running';
-    }, 1800);
-  }
-})();
-</script>
-
 <!-- DOCTOR -->
 <section id="doctor">
   <div class="text-center reveal">
@@ -1492,13 +1033,13 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
   <div class="text-center reveal">
     <div class="section-badge">Interactive Quiz</div>
     <h2 class="section-title">Discover Your <span>Dosha</span> Type</h2>
-    <p class="section-desc">Answer 27 questions to uncover your Ayurvedic body constitution and get personalized wellness guidance.</p>
+    <p class="section-desc">Answer 7 questions to uncover your Ayurvedic body constitution and get personalized wellness guidance.</p>
   </div>
   <div class="quiz-container reveal">
     <div id="quizQuestions">
       <div class="quiz-progress">
-        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill" style="width:3.7%"></div></div>
-        <div class="quiz-step-text" id="quizStep">Question 1 of 27</div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill" style="width:14%"></div></div>
+        <div class="quiz-step-text" id="quizStep">Question 1 of 7</div>
       </div>
       <div class="quiz-question" id="quizQuestion"></div>
       <div class="quiz-options" id="quizOptions"></div>
@@ -1525,272 +1066,76 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
   <div class="text-center reveal">
     <div class="section-badge">Wellness Tools</div>
     <h2 class="section-title">Free <span>Health</span> Calculators</h2>
-    <p class="section-desc">Science-backed tools enriched with Ayurvedic wisdom — understand your body deeply and get personalised guidance.</p>
+    <p class="section-desc">Use our interactive tools to better understand your health status and get Ayurvedic guidance.</p>
   </div>
-
   <div class="tools-grid">
-
-    <!-- ══ TOOL 1 · DETAILED BMI ══ -->
+    <!-- BMI Tool -->
     <div class="tool-card reveal">
-      <div class="tool-icon-row"><i class="fas fa-weight-scale"></i></div>
-      <div class="tool-title">BMI & Body Analysis</div>
-      <div class="tool-subtitle">Ayurvedic Interpretation Included</div>
-
+      <div class="tool-title">BMI Calculator</div>
+      <div class="tool-subtitle">With Ayurvedic Body Type Guidance</div>
       <div class="tool-input-group">
-        <label>Height (cm)</label>
-        <input type="number" class="tool-input" id="bmiHeight" placeholder="e.g. 165" min="100" max="250">
+        <label>Your Height (cm)</label>
+        <input type="number" class="tool-input" id="bmiHeight" placeholder="e.g. 165">
       </div>
       <div class="tool-input-group">
-        <label>Weight (kg)</label>
-        <input type="number" class="tool-input" id="bmiWeight" placeholder="e.g. 65" min="20" max="300">
+        <label>Your Weight (kg)</label>
+        <input type="number" class="tool-input" id="bmiWeight" placeholder="e.g. 65">
       </div>
-      <div class="tool-row-2">
-        <div class="tool-input-group">
-          <label>Age</label>
-          <input type="number" class="tool-input" id="bmiAge" placeholder="e.g. 35" min="5" max="100">
-        </div>
-        <div class="tool-input-group">
-          <label>Gender</label>
-          <select class="tool-input" id="bmiGender">
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-        </div>
-      </div>
-      <div class="tool-input-group">
-        <label>Waist Circumference (cm) <span class="tool-optional">optional</span></label>
-        <input type="number" class="tool-input" id="bmiWaist" placeholder="e.g. 82" min="40" max="200">
-      </div>
-      <button class="tool-btn" onclick="calcBMI()"><i class="fas fa-calculator"></i> Analyse My Body</button>
-
+      <button class="tool-btn" onclick="calcBMI()">Calculate BMI</button>
       <div class="tool-result" id="bmiResult">
-        <!-- BMI Gauge Bar -->
-        <div class="bmi-gauge-wrap">
-          <div class="bmi-gauge-track">
-            <div class="bmi-gauge-seg" style="background:#3b82f6;flex:4">Underweight</div>
-            <div class="bmi-gauge-seg" style="background:#22c55e;flex:6">Normal</div>
-            <div class="bmi-gauge-seg" style="background:#f59e0b;flex:5">Overweight</div>
-            <div class="bmi-gauge-seg" style="background:#ef4444;flex:5">Obese</div>
-          </div>
-          <div class="bmi-needle" id="bmiNeedle"></div>
-          <div class="bmi-gauge-labels">
-            <span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
-          </div>
-        </div>
-        <div class="tool-result-label">Your BMI Score</div>
+        <div class="tool-result-label">Your BMI</div>
         <div class="tool-result-value" id="bmiValue"></div>
-        <div class="bmi-category-badge" id="bmiCatBadge"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">📊 Body Metrics</div>
-        <div class="tool-metrics-grid" id="bmiMetrics"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">🌿 Ayurvedic Analysis</div>
         <div class="tool-result-desc" id="bmiDesc"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">✦ Recommended Therapies</div>
-        <div class="bmi-therapies" id="bmiTherapies"></div>
-
-        <div class="tool-cta-strip">
-          <span>Get a personalised Ayurvedic diet plan from Dr. Mansi</span>
-          <a href="tel:+919033820080">Book Now →</a>
-        </div>
       </div>
     </div>
-
-    <!-- ══ TOOL 2 · DINACHARYA PLANNER ══ -->
-    <div class="tool-card reveal" style="transition-delay:.1s">
-      <div class="tool-icon-row"><i class="fas fa-sun"></i></div>
-      <div class="tool-title">Dinacharya Planner</div>
-      <div class="tool-subtitle">Personalised Daily Routine · Based on Your Dosha</div>
-
-      <div id="dpForm">
-        <div class="tool-input-group">
-          <label>Your Prakriti (Dosha Type)</label>
-          <select class="tool-input" id="dpDosha">
-            <option value="">— Select your dominant dosha —</option>
-            <option value="V">Vata (Air &amp; Space — Creative, Light, Quick)</option>
-            <option value="P">Pitta (Fire &amp; Water — Focused, Sharp, Intense)</option>
-            <option value="K">Kapha (Earth &amp; Water — Calm, Steady, Nurturing)</option>
-          </select>
-        </div>
-        <div class="tool-input-group">
-          <label>Current Season</label>
-          <select class="tool-input" id="dpSeason">
-            <option value="normal">Spring / Autumn</option>
-            <option value="hot">Summer</option>
-            <option value="cool">Winter</option>
-            <option value="monsoon">Monsoon</option>
-          </select>
-        </div>
-        <div class="tool-input-group">
-          <label>Lifestyle</label>
-          <select class="tool-input" id="dpLife">
-            <option value="desk">Desk / Work from home</option>
-            <option value="active">Active / Physical work</option>
-            <option value="student">Student</option>
-            <option value="senior">Senior / Retired</option>
-          </select>
-        </div>
-        <button class="tool-btn" onclick="buildDinacharya()"><i class="fas fa-calendar-day"></i> Generate My Routine</button>
-      </div>
-
-      <div id="dpResult" style="display:none">
-        <div class="dp-dosha-header" id="dpHeader"></div>
-        <div class="dp-schedule" id="dpSchedule"></div>
-        <div class="tool-divider"></div>
-        <div class="result-section-title">🌿 Key Seasonal Tips</div>
-        <div class="dp-tips" id="dpTips"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
-          <button class="tool-btn" onclick="dpReset()" style="flex:1;min-width:120px"><i class="fas fa-redo"></i> Regenerate</button>
-          <a href="tel:+919033820080" class="tool-btn" style="flex:1;min-width:120px;text-decoration:none;text-align:center;background:var(--gold);color:var(--forest)">Book Consult</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ TOOL 3 · DETAILED WATER ══ -->
-    <div class="tool-card reveal" style="transition-delay:.2s">
-      <div class="tool-icon-row"><i class="fas fa-droplet"></i></div>
-      <div class="tool-title">Hydration Planner</div>
-      <div class="tool-subtitle">Ayurvedic Water & Fluid Schedule</div>
-
+    <!-- Ideal Weight Tool -->
+    <div class="tool-card reveal">
+      <div class="tool-title">Ideal Weight Guide</div>
+      <div class="tool-subtitle">Based on Height & Gender</div>
       <div class="tool-input-group">
-        <label>Weight (kg)</label>
-        <input type="number" class="tool-input" id="waterWeight" placeholder="e.g. 70" min="20" max="250">
+        <label>Your Height (cm)</label>
+        <input type="number" class="tool-input" id="iwHeight" placeholder="e.g. 170">
+      </div>
+      <div class="tool-input-group">
+        <label>Gender</label>
+        <select class="tool-input" id="iwGender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <button class="tool-btn" onclick="calcIdealWeight()">Find Ideal Weight</button>
+      <div class="tool-result" id="iwResult">
+        <div class="tool-result-label">Ideal Weight Range</div>
+        <div class="tool-result-value" id="iwValue"></div>
+        <div class="tool-result-desc" id="iwDesc"></div>
+      </div>
+    </div>
+    <!-- Daily Water Intake -->
+    <div class="tool-card reveal">
+      <div class="tool-title">Daily Water Intake</div>
+      <div class="tool-subtitle">Ayurvedic Hydration Calculator</div>
+      <div class="tool-input-group">
+        <label>Your Weight (kg)</label>
+        <input type="number" class="tool-input" id="waterWeight" placeholder="e.g. 70">
       </div>
       <div class="tool-input-group">
         <label>Activity Level</label>
         <select class="tool-input" id="waterActivity">
-          <option value="1.0">Sedentary — desk work, little movement</option>
-          <option value="1.2">Light — walking, light yoga (1–3 days/wk)</option>
-          <option value="1.5">Moderate — gym or brisk exercise (3–5/wk)</option>
-          <option value="1.75">Active — intense training (5–6 days/wk)</option>
-          <option value="2.0">Athlete — twice-daily training or labour</option>
+          <option value="1">Sedentary (Little/No exercise)</option>
+          <option value="1.2">Light (Light exercise 1-3 days/week)</option>
+          <option value="1.5">Active (Moderate exercise 3-5 days/week)</option>
+          <option value="1.8">Very Active (Hard exercise 6-7 days/week)</option>
         </select>
       </div>
-      <div class="tool-row-2">
-        <div class="tool-input-group">
-          <label>Climate</label>
-          <select class="tool-input" id="waterClimate">
-            <option value="0">Moderate / AC environment</option>
-            <option value="0.3">Warm & humid (Gujarat summer)</option>
-            <option value="0.5">Hot & dry — outdoor work</option>
-            <option value="0.1">Cool / winter season</option>
-          </select>
-        </div>
-        <div class="tool-input-group">
-          <label>Current Season</label>
-          <select class="tool-input" id="waterSeason">
-            <option value="normal">Spring / Autumn (Vata)</option>
-            <option value="hot">Summer — Pitta Season</option>
-            <option value="cool">Winter — Kapha Season</option>
-            <option value="monsoon">Monsoon — Mixed Dosha</option>
-          </select>
-        </div>
-      </div>
-      <div class="tool-input-group">
-        <label>Health Conditions (select all that apply)</label>
-        <div class="tool-checkbox-group" id="waterConditions">
-          <label class="tool-check"><input type="checkbox" value="0.3"> Kidney / Urinary issues</label>
-          <label class="tool-check"><input type="checkbox" value="0.2"> Constipation / Digestive issues</label>
-          <label class="tool-check"><input type="checkbox" value="0.2"> Skin dryness / Vata imbalance</label>
-          <label class="tool-check"><input type="checkbox" value="-0.2"> Heart / BP conditions (restrict)</label>
-          <label class="tool-check"><input type="checkbox" value="0.15"> Breastfeeding / Pregnancy</label>
-          <label class="tool-check"><input type="checkbox" value="0.25"> Post Panchakarma detox</label>
-        </div>
-      </div>
-      <button class="tool-btn" onclick="calcWater()"><i class="fas fa-glass-water"></i> Build My Plan</button>
-
+      <button class="tool-btn" onclick="calcWater()">Calculate Intake</button>
       <div class="tool-result" id="waterResult">
-        <div class="water-visual" id="waterVisual"></div>
-        <div class="tool-result-label">Daily Water Target</div>
+        <div class="tool-result-label">Recommended Daily Water</div>
         <div class="tool-result-value" id="waterValue"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">⏰ Ayurvedic Timing Schedule</div>
-        <div class="water-schedule" id="waterSchedule"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">🌿 Seasonal Guidance</div>
         <div class="tool-result-desc" id="waterDesc"></div>
-
-        <div class="tool-divider"></div>
-        <div class="result-section-title">✦ Herbal Infusion Tips</div>
-        <div class="water-herbs" id="waterHerbs"></div>
-
-        <div class="tool-cta-strip">
-          <span>Need a full Ayurvedic daily routine plan?</span>
-          <a href="tel:+919033820080">Call Dr. Mansi →</a>
-        </div>
       </div>
     </div>
-
-  </div><!-- end tools-grid -->
+  </div>
 </section>
-
-<!-- ── EXTRA TOOL STYLES ── -->
-<style>
-/* Shared extras */
-.tool-icon-row { font-size:28px; color:var(--forest); margin-bottom:10px; }
-.tool-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.tool-optional { font-size:10px; color:var(--text-light); font-weight:300; letter-spacing:1px; margin-left:4px; }
-.tool-divider { height:1px; background:var(--border); margin:14px 0; }
-.result-section-title { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--forest); font-weight:500; margin-bottom:10px; }
-.tool-metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.tool-metric-item { background:var(--cream); border-radius:8px; padding:10px 12px; border:1px solid var(--border); }
-.tool-metric-label { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-light); margin-bottom:3px; }
-.tool-metric-val { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--forest); font-weight:600; }
-.tool-cta-strip { background:var(--forest); border-radius:10px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:16px; }
-.tool-cta-strip span { font-size:12px; color:rgba(255,255,255,.7); letter-spacing:.5px; }
-.tool-cta-strip a { font-size:12px; color:var(--gold); font-weight:600; text-decoration:none; white-space:nowrap; letter-spacing:.5px; }
-.bmi-therapies { display:flex; flex-wrap:wrap; gap:8px; }
-.bmi-therapy-pill { font-size:11px; background:rgba(201,162,39,.12); border:1px solid rgba(201,162,39,.35); color:var(--forest); border-radius:20px; padding:4px 12px; letter-spacing:.5px; }
-.bmi-category-badge { display:inline-block; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; border-radius:20px; padding:4px 14px; margin-top:4px; }
-
-/* BMI Gauge */
-.bmi-gauge-wrap { position:relative; margin-bottom:16px; }
-.bmi-gauge-track { display:flex; height:10px; border-radius:6px; overflow:hidden; }
-.bmi-gauge-seg { display:flex; align-items:center; justify-content:center; font-size:0; }
-.bmi-needle { position:absolute; top:-4px; width:3px; height:18px; background:var(--forest); border-radius:2px; transition:left .6s cubic-bezier(.16,1,.3,1); transform:translateX(-50%); }
-.bmi-gauge-labels { display:flex; justify-content:space-between; font-size:10px; color:var(--text-light); margin-top:4px; }
-
-/* Dinacharya Planner */
-.dp-dosha-header { border-radius:10px; padding:14px 16px; margin-bottom:18px; display:flex; align-items:center; gap:12px; }
-.dp-dosha-header .dp-icon { font-size:26px; }
-.dp-dosha-header .dp-label { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; color:var(--forest); }
-.dp-dosha-header .dp-sub { font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); }
-.dp-schedule { display:flex; flex-direction:column; gap:0; }
-.dp-slot { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
-.dp-slot:last-child { border-bottom:none; }
-.dp-time { font-size:10px; font-weight:600; letter-spacing:1.2px; color:var(--gold); min-width:72px; padding-top:2px; text-transform:uppercase; }
-.dp-act { flex:1; }
-.dp-act-name { font-size:13px; font-weight:500; color:var(--forest); margin-bottom:2px; }
-.dp-act-desc { font-size:12px; color:var(--text-light); line-height:1.5; }
-.dp-act-icon { font-size:14px; flex-shrink:0; padding-top:1px; }
-.dp-section-header { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--white); background:var(--forest); border-radius:6px; padding:4px 10px; margin:10px 0 4px; display:inline-block; }
-.dp-tips { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.dp-tip { background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
-.dp-tip strong { display:block; font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--forest); margin-bottom:4px; }
-.dp-tip span { font-size:12px; color:var(--text-mid); line-height:1.5; }
-
-/* Water visual */
-.water-visual { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-.water-glass { font-size:20px; }
-.water-schedule { display:flex; flex-direction:column; gap:7px; }
-.ws-row { display:flex; align-items:flex-start; gap:10px; }
-.ws-time { font-size:11px; font-weight:600; letter-spacing:1px; color:var(--gold); min-width:80px; padding-top:1px; }
-.ws-text { font-size:12px; color:var(--text-mid); line-height:1.55; }
-.water-herbs { display:flex; flex-direction:column; gap:6px; }
-.wh-item { font-size:13px; color:var(--text-mid); display:flex; gap:8px; }
-.wh-item::before { content:'✦'; color:var(--gold); font-size:10px; flex-shrink:0; padding-top:2px; }
-
-/* Checkbox group */
-.tool-checkbox-group { display:flex; flex-direction:column; gap:7px; margin-top:4px; }
-.tool-check { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-mid); cursor:pointer; }
-.tool-check input { accent-color:var(--forest); width:14px; height:14px; }
-</style>
 
 <!-- TESTIMONIALS -->
 <section id="testimonials">
@@ -2008,10 +1353,6 @@ footer{background:var(--text-dark);padding:60px 5% 30px;}
 </footer>
 
 <!-- FLOATING BUTTONS -->
-<a href="tel:+918140280890" class="fab-call" title="Call Us Now">
-  <div class="fab-call-icon"><i class="fas fa-phone"></i></div>
-  <span class="fab-call-label">+91 81402 80890</span>
-</a>
 <a href="https://wa.me/919033820080?text=Hello%20Mahavir%20Ayurvedic%20Clinic,%20I%20would%20like%20to%20book%20an%20appointment." class="fab-whatsapp" target="_blank" title="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
@@ -2089,7 +1430,6 @@ function testiMove(dir){
 
 // ====== DOSHA QUIZ ======
 const doshaQuestions=[
-  // ── Original 7 ──
   {q:"How would you describe your body frame?",opts:["Thin, light, bony — hard to gain weight","Medium build, muscular, athletic","Large, sturdy, gains weight easily"],types:["V","P","K"]},
   {q:"What describes your skin best?",opts:["Dry, rough, cool, thin","Warm, oily, sensitive, reddish","Thick, smooth, cool, pale, moist"],types:["V","P","K"]},
   {q:"How is your appetite?",opts:["Irregular — sometimes hungry, sometimes not","Strong and intense — get angry if I skip meals","Steady but moderate — can skip meals easily"],types:["V","P","K"]},
@@ -2097,27 +1437,6 @@ const doshaQuestions=[
   {q:"How do you respond to stress?",opts:["Worry, anxiety, overthink, nervous","Irritable, angry, frustrated, controlling","Calm, withdrawn, avoidant, procrastinating"],types:["V","P","K"]},
   {q:"What best describes your memory?",opts:["Quick to learn but forgets fast","Sharp and focused, good long-term memory","Slow to learn but never forgets once learned"],types:["V","P","K"]},
   {q:"What climate do you prefer?",opts:["Warm and humid — hate cold","Cool and well-ventilated — hate heat","Dry and warm — hate cold and damp"],types:["V","P","K"]},
-  // ── 20 New Questions ──
-  {q:"How would you describe your hair?",opts:["Dry, frizzy, thin, prone to split ends","Fine, soft, oily, early greying or thinning","Thick, wavy, lustrous, strong and slow-growing"],types:["V","P","K"]},
-  {q:"How is your energy level throughout the day?",opts:["Variable — bursts of energy then sudden fatigue","Consistent and moderate to high, but can burn out easily","Slow to start but has great endurance and stamina"],types:["V","P","K"]},
-  {q:"How does your digestion feel?",opts:["Variable — bloating, gas, constipation-prone","Strong — can digest anything; prone to acidity or heartburn","Slow and heavy — feel full for long; sluggish digestion"],types:["V","P","K"]},
-  {q:"How would you describe your emotional nature?",opts:["Enthusiastic, creative, fearful, and prone to mood swings","Passionate, courageous, jealous, and perfectionistic","Calm, loving, patient, possessive, and slow to anger"],types:["V","P","K"]},
-  {q:"How would you describe your speech and communication style?",opts:["Fast, enthusiastic, talkative, may jump between topics","Precise, articulate, sharp, and can be argumentative","Slow, deliberate, calm, warm, and avoids confrontation"],types:["V","P","K"]},
-  {q:"What best describes your eyes?",opts:["Small, active, dry, nervous — blink frequently","Sharp, penetrating, sensitive to light, slightly reddish tinge","Large, calm, beautiful, white and moist with long lashes"],types:["V","P","K"]},
-  {q:"How are your joints and body movement?",opts:["Joints crack easily; thin and flexible; poor stamina","Moderate, well-proportioned; good muscle tone and stamina","Joints well-lubricated; strong, heavy build; great endurance"],types:["V","P","K"]},
-  {q:"How are your nails?",opts:["Dry, brittle, rough, may crack or peel easily","Pink, soft, flexible; redness around the cuticles","Thick, smooth, white, lustrous and hard to break"],types:["V","P","K"]},
-  {q:"How do you handle your finances?",opts:["Spend impulsively; money comes and goes quickly","Organised with finances; spend purposefully on quality","Save carefully; reluctant to spend; good at accumulating"],types:["V","P","K"]},
-  {q:"What is your relationship with exercise?",opts:["Love variety; dislike routine; enjoy dance, cycling, or fast activities","Enjoy competitive sports; goal-driven; like intense workouts","Prefer slow and steady — walking, swimming, or gentle yoga"],types:["V","P","K"]},
-  {q:"How do you handle change or new situations?",opts:["Excited but anxious; adapt quickly but become nervous","Assess carefully; confident; resistant if my way is challenged","Slow to adapt; prefer familiar routine; dislike sudden changes"],types:["V","P","K"]},
-  {q:"Which health issues do you experience most often?",opts:["Dryness, anxiety, constipation, insomnia, joint pain","Acidity, inflammation, skin rashes, fever, anger-related issues","Weight gain, congestion, lethargy, swelling, excess mucus"],types:["V","P","K"]},
-  {q:"How is your body temperature generally?",opts:["Cold hands and feet; feel cold easily; prefer warmth","Feel warm often; sweat easily; dislike heat and sun","Moderate temperature; feel cool and comfortable in most climates"],types:["V","P","K"]},
-  {q:"How much do you typically sweat?",opts:["Minimal sweating even during exercise","Profuse sweating; strong body odour; overheat easily","Moderate sweating; cool to the touch; pleasant or mild odour"],types:["V","P","K"]},
-  {q:"How would you describe your voice?",opts:["Low, weak, or hoarse; talks fast and loses breath","Sharp, clear, loud, confident, and authoritative","Deep, melodious, slow-paced, and pleasant to listen to"],types:["V","P","K"]},
-  {q:"How are your dreams at night?",opts:["Frequent, vivid, fearful dreams — flying, running, or being chased","Intense, colourful dreams — fire, conflict, adventure, or passion","Rare, calm, pleasant dreams — water, nature, family, or romance"],types:["V","P","K"]},
-  {q:"How do you behave in social situations?",opts:["Enthusiastic but easily overwhelmed; prefer small gatherings","Engaging and confident; enjoy debates and meaningful discussion","Warm, nurturing, and loyal; enjoy large gatherings and hosting"],types:["V","P","K"]},
-  {q:"How would you describe your tongue?",opts:["Dry, cracked, thin, or coated with thin white film","Red or pink, medium-sized, may have yellow coat when unwell","Pale, thick, large, heavily coated with white or grey coat"],types:["V","P","K"]},
-  {q:"How do you typically feel after eating?",opts:["Sometimes bloated or gassy; digestion feels unpredictable","Feel sharp and satisfied; may feel hot or acidic if overdone","Feel heavy, lethargic, or sleepy; digestion is slow"],types:["V","P","K"]},
-  {q:"How is your concentration and focus?",opts:["Quick but scattered; easily distracted by new ideas","Intense and laser-focused; gets irritated by interruptions","Steady and methodical; slow to start but sustains well"],types:["V","P","K"]},
 ];
 let currentQ=0;
 let scores={V:0,P:0,K:0};
@@ -2173,289 +1492,47 @@ function restartQuiz(){
 }
 loadQuestion();
 
-// ====== DETAILED BMI ======
+// ====== TOOLS ======
 function calcBMI(){
-  const h = +document.getElementById('bmiHeight').value / 100;
-  const w = +document.getElementById('bmiWeight').value;
-  const age = +document.getElementById('bmiAge').value || 30;
-  const gender = document.getElementById('bmiGender').value;
-  const waist = +document.getElementById('bmiWaist').value || 0;
-  if(!h || !w){ alert('Please enter height and weight.'); return; }
-
-  const bmi = +(w / (h * h)).toFixed(1);
-
-  // Ideal weight range (Devine formula)
-  const hCm = h * 100;
-  const idealBase = gender === 'male' ? 50 : 45.5;
-  const idealExtra = ((hCm - 152.4) / 2.54) * (gender === 'male' ? 2.3 : 2.3);
-  const idealLow  = Math.max(40, +(idealBase + idealExtra - 5).toFixed(1));
-  const idealHigh = +(idealBase + idealExtra + 5).toFixed(1);
-
-  // Body fat % (Deurenberg formula)
-  const bfPct = +((1.2 * bmi) + (0.23 * age) - (10.8 * (gender === 'male' ? 1 : 0)) - 5.4).toFixed(1);
-
-  // BMR (Mifflin-St Jeor)
-  const bmr = gender === 'male'
-    ? Math.round(10 * w + 6.25 * (h * 100) - 5 * age + 5)
-    : Math.round(10 * w + 6.25 * (h * 100) - 5 * age - 161);
-
-  // Waist-to-height ratio
-  const whr = waist ? +(waist / (h * 100)).toFixed(2) : null;
-
-  // Category
-  let cat, catColor, catBg, ayuDesc, therapies, dosha;
-  if(bmi < 18.5){
-    cat='Underweight'; catColor='#2563eb'; catBg='rgba(37,99,235,.1)';
-    dosha='Vata Dominant';
-    ayuDesc='In Ayurveda, underweight typically reflects an aggravated Vata dosha — characterised by excess lightness, dryness, and irregular Agni (digestive fire). The body lacks Ojas (vital essence). Focus on nourishing, grounding, warm, and unctuous (oily) foods. Avoid raw, cold, and dry foods. Consistent meal timings and adequate rest are essential.';
-    therapies=['Abhyanga (Oil Massage)','Basti (Enema Therapy)','Shirodhara','Nourishing Rasayana','Shatavari & Ashwagandha'];
-  } else if(bmi < 25){
-    cat='Normal Weight'; catColor='#16a34a'; catBg='rgba(22,163,74,.1)';
-    dosha='Balanced Constitution';
-    ayuDesc='Excellent! A balanced BMI reflects a well-maintained Agni and harmonious dosha state. Ayurveda recommends seasonal Panchakarma (detox) once or twice a year to maintain this balance, flush accumulated Ama (toxins), and strengthen immunity for the long term.';
-    therapies=['Seasonal Panchakarma','Abhyanga Maintenance','Pranayama Routine','Seasonal Rasayana'];
-  } else if(bmi < 30){
-    cat='Overweight'; catColor='#d97706'; catBg='rgba(217,119,6,.1)';
-    dosha='Kapha-Pitta Imbalance';
-    ayuDesc='Excess weight in Ayurveda indicates Ama accumulation and sluggish Agni, typically a Kapha-dominant pattern. Pitta can also be involved when digestive inflammation is present. Recommended: light, warm, spicy foods; avoid dairy, sweets, and heavy evening meals. Vigorous daily exercise is essential.';
-    therapies=['Virechana (Therapeutic Purgation)','Udwartana (Powder Massage)','Lekhaniya Basti','Triphala Churna','Guggulu Therapy'];
-  } else {
-    cat='Obese'; catColor='#dc2626'; catBg='rgba(220,38,38,.1)';
-    dosha='Kapha Severely Aggravated';
-    ayuDesc='Obesity in Ayurveda is Medoroga — a disorder of fat tissue (Meda dhatu) with severely aggravated Kapha. Ama blocks the channels (Srotases), leading to fatigue, joint strain, and metabolic dysfunction. A structured Panchakarma programme with strict Kaphahara diet is highly advised under medical supervision.';
-    therapies=['Panchakarma Programme','Virechana & Basti','Navara Pottali (Pinda Sweda)','Trikatu & Guggulu','Medicated Fasting Protocol'];
-  }
-
-  // Gauge needle position (BMI range 16–40 mapped to 0–100%)
-  const needlePct = Math.min(100, Math.max(0, ((bmi - 16) / 24) * 100));
-  document.getElementById('bmiNeedle').style.left = needlePct + '%';
-
-  const res = document.getElementById('bmiResult');
+  const h=+document.getElementById('bmiHeight').value/100;
+  const w=+document.getElementById('bmiWeight').value;
+  if(!h||!w){alert('Please enter valid values.');return;}
+  const bmi=(w/(h*h)).toFixed(1);
+  const res=document.getElementById('bmiResult');
   res.classList.add('show');
-  document.getElementById('bmiValue').textContent = bmi;
-  const badge = document.getElementById('bmiCatBadge');
-  badge.textContent = cat + ' · ' + dosha;
-  badge.style.cssText = `background:${catBg};color:${catColor};border:1px solid ${catColor}40;`;
-
-  document.getElementById('bmiMetrics').innerHTML = `
-    <div class="tool-metric-item"><div class="tool-metric-label">Ideal Weight</div><div class="tool-metric-val">${idealLow}–${idealHigh} kg</div></div>
-    <div class="tool-metric-item"><div class="tool-metric-label">Body Fat %</div><div class="tool-metric-val">${bfPct}%</div></div>
-    <div class="tool-metric-item"><div class="tool-metric-label">Basal Metabolic Rate</div><div class="tool-metric-val">${bmr} kcal</div></div>
-    ${whr ? `<div class="tool-metric-item"><div class="tool-metric-label">Waist-to-Height</div><div class="tool-metric-val" style="color:${whr>0.5?'#dc2626':'#16a34a'}">${whr} ${whr>0.5?'⚠️':'✓'}</div></div>` : ''}
-  `;
-
-  document.getElementById('bmiDesc').textContent = ayuDesc;
-  document.getElementById('bmiTherapies').innerHTML = therapies.map(t => `<span class="bmi-therapy-pill">✦ ${t}</span>`).join('');
+  document.getElementById('bmiValue').textContent=bmi;
+  let desc='';
+  if(bmi<18.5)desc='<span style="color:#e67e22">Underweight</span> — Consider a nourishing Vata-pacifying diet. Visit us for a personalized Ayurvedic diet plan.';
+  else if(bmi<25)desc='<span style="color:#27ae60">Normal Weight</span> — Excellent! Maintain balance with seasonal Panchakarma detox for continued wellness.';
+  else if(bmi<30)desc='<span style="color:#e67e22">Overweight</span> — Kapha may be dominant. Virechana and a light diet could help. Consult Dr. Mansi.';
+  else desc='<span style="color:#e74c3c">Obese</span> — Ayurvedic therapies can help significantly. Please visit us for a detailed consultation.';
+  document.getElementById('bmiDesc').innerHTML=desc;
 }
-
-// ====== DINACHARYA PLANNER ======
-const dpData = {
-  V: {
-    label: 'Vata', icon: '🌬️',
-    sub: 'Air & Space · Movement & Creativity',
-    color: 'rgba(99,102,241,0.10)',
-    border: '#6366f1',
-    schedule: [
-      { time:'5:30–6:00 AM', section:'Morning', icon:'🌅', name:'Wake Up & Gratitude', desc:'Rise before sunrise. Lie still for 2 minutes, set a positive intention. Avoid checking your phone immediately.' },
-      { time:'6:00–6:20 AM', icon:'🌊', name:'Jala Neti & Oil Pulling', desc:'Rinse nasal passages with warm saline water. Swish 1 tbsp sesame oil for 10 minutes to cleanse oral toxins (Kavala Graha).' },
-      { time:'6:20–6:40 AM', icon:'💧', name:'Warm Water & Herbs', desc:'Drink 1–2 glasses of warm water, ideally stored overnight in a copper vessel. Add a pinch of rock salt and a squeeze of ginger.' },
-      { time:'6:40–7:20 AM', icon:'🧘', name:'Abhyanga & Yoga', desc:'Warm sesame oil self-massage for 10 min before bath. Follow with slow, grounding Hatha yoga — focus on forward folds, hip openers, and Nadi Shodhana pranayama.' },
-      { time:'7:20–7:50 AM', icon:'🛁', name:'Warm Bath', desc:'Bathe with warm (never cold) water. Avoid shower jets on the head — protect Vata from cold shock. Use warming herbs like ginger or cardamom soap.' },
-      { time:'8:00–8:30 AM', icon:'🥣', name:'Nourishing Breakfast', desc:'Warm, oily, heavy breakfast. Ideal: khichdi, oatmeal porridge with ghee, warm milk with dates, or soaked dried fruits. Avoid cold smoothies or raw foods.' },
-      { time:'10:00 AM–1:00 PM', section:'Daytime', icon:'📋', name:'Focused Work (Vata Peak)', desc:'This is your most creative and alert period. Schedule writing, brainstorming, or creative tasks. Take 5-min grounding breaks — sit quietly, feel your feet on the floor.' },
-      { time:'1:00–1:30 PM', icon:'🍲', name:'Warm Lunch (Main Meal)', desc:'Largest meal of the day. Warm, moist, well-spiced food. Ideal: dal-rice with ghee, vegetable sabzi, buttermilk (takra). Eat in a calm, seated position.' },
-      { time:'2:00–3:00 PM', icon:'🌿', name:'Gentle Walk & Rest', desc:'A 20-min walk after lunch aids digestion. Avoid rigorous exercise. A 20-min rest (not sleep) calms Vata. Herbal tea with ginger, cardamom, or cinnamon.' },
-      { time:'4:00–6:00 PM', section:'Evening', icon:'🖋️', name:'Light Tasks & Creative Work', desc:'Vata is high again — ideal for creative, reflective, or communication tasks. Avoid overstimulation. Sip warm CCF (cumin-coriander-fennel) tea.' },
-      { time:'6:00–7:00 PM', icon:'🧘‍♀️', name:'Evening Practice', desc:'Gentle yin yoga or slow stretching. Evening meditation for 10–15 min — focus on grounding breath and stillness. Avoid screens 30 min after sunset if possible.' },
-      { time:'7:00–7:30 PM', icon:'🥗', name:'Light Dinner', desc:'Warm, easily digestible meal. Ideal: soup, steamed vegetables, soft rice with ghee. Avoid heavy, fried, or cold foods. Eat at least 3 hours before bedtime.' },
-      { time:'9:00–9:30 PM', section:'Night', icon:'🌙', name:'Wind-Down Ritual', desc:'Warm foot massage with sesame oil. Read something calming or write a gratitude journal. Drink warm ashwagandha milk or golden milk to calm the nervous system.' },
-      { time:'By 10:00 PM', icon:'😴', name:'Sleep', desc:'Vata needs 7–8 hours. Sleep before 10 PM to avoid a second wind. Keep the bedroom warm, quiet, and dark. Avoid sleeping under a fan in cold weather.' },
-    ],
-    tips: [
-      { t:'Morning Herb', v:'Triphala in warm water at night, Ashwagandha in warm milk in the morning — grounds and nourishes Vata.' },
-      { t:'Foods to Favour', v:'Ghee, warm soups, root vegetables, sesame seeds, dates, milk, rice, oats, almonds.' },
-      { t:'Foods to Avoid', v:'Raw salads, cold drinks, dry crackers, popcorn, beans without soaking, carbonated beverages.' },
-      { t:'Therapy Tip', v:'Monthly Abhyanga with Kati Basti or Shirodhara keeps Vata beautifully balanced through the seasons.' },
-    ]
-  },
-  P: {
-    label: 'Pitta', icon: '🔥',
-    sub: 'Fire & Water · Transformation & Intelligence',
-    color: 'rgba(239,68,68,0.08)',
-    border: '#ef4444',
-    schedule: [
-      { time:'5:45–6:15 AM', section:'Morning', icon:'🌅', name:'Calm Awakening', desc:'Rise before the heat of the day. Avoid checking work emails or news immediately — protect your calm morning window. Splash cool water on face and eyes.' },
-      { time:'6:15–6:30 AM', icon:'🌊', name:'Oil Pulling & Rose Water', desc:'Swish coconut oil for 10 min (cooling for Pitta). Apply 2 drops of rose water or diluted triphala water to eyes for soothing and clarity.' },
-      { time:'6:30–6:45 AM', icon:'💧', name:'Cool Herbal Water', desc:'Drink 2 glasses of room-temperature water infused overnight with coriander seeds or fennel. Avoid warm water first thing — Pitta is already fiery in the morning.' },
-      { time:'6:45–7:30 AM', icon:'🧘', name:'Coconut Oil Massage & Cooling Yoga', desc:'Self-massage with coconut or sunflower oil. Practice Moon Salutations, gentle twists, and forward folds. Sheetali pranayama (cooling breath) for 5 minutes.' },
-      { time:'7:30–8:00 AM', icon:'🛁', name:'Lukewarm Bath', desc:'Bathe with lukewarm (not hot) water. Use sandalwood or neem soap. Keep bathtime brief — avoid overheating. Aroma: rose, jasmine, or sandalwood.' },
-      { time:'8:00–8:30 AM', icon:'🥗', name:'Cool, Sweet Breakfast', desc:'Ideal: coconut water with soaked dates, sweet oatmeal with cardamom, fresh fruit (sweet mango, pear, grapes), or rice porridge. Avoid sour or spicy foods.' },
-      { time:'10:00 AM–2:00 PM', section:'Daytime', icon:'🔬', name:'Peak Focus Work (Pitta Peak)', desc:'Pitta is at its strongest — ideal for analytical, strategic, or leadership tasks. Work with concentration but take breaks. Avoid overworking or skipping meals.' },
-      { time:'12:30–1:00 PM', icon:'🍽️', name:'Largest & Most Important Meal', desc:'Pitta\'s digestive fire peaks at midday. Eat your best meal now — cooling foods: dal, rice, sabzi with cumin-coriander, buttermilk, sweet lassi. Avoid spicy curries.' },
-      { time:'2:00–3:00 PM', icon:'🌿', name:'Short Rest & Cooling Tea', desc:'A 15-min rest after lunch (not sleep). Walk in shade — avoid sun exposure midday. Drink CCF tea or rose-hibiscus tea. Avoid coffee post 2 PM.' },
-      { time:'5:00–7:00 PM', section:'Evening', icon:'🌊', name:'Leisure & Creative Time', desc:'Avoid competitive or intense work after 5 PM. Ideal time for art, music, reading, or spending time in nature near water. Evening walks in cooler temperatures.' },
-      { time:'6:30–7:00 PM', icon:'🧘‍♀️', name:'Cooling Meditation', desc:'15-min breath-focused meditation — observe thoughts without judgement. Visualize cool moonlight or still water. Avoid vigorous evening exercise as it heats Pitta.' },
-      { time:'7:00–7:30 PM', icon:'🥣', name:'Light, Cooling Dinner', desc:'Lighter than lunch: vegetable soup, khichdi, soft rice with ghee, warm milk. Avoid fermented foods, chilli, tomatoes, or eating too late in the evening.' },
-      { time:'9:30–10:00 PM', section:'Night', icon:'🌙', name:'Wind-Down Ritual', desc:'Apply brahmi or coconut oil to scalp and soles. Drink warm turmeric or brahmi milk. Avoid stimulating conversations, news, or arguments before bed.' },
-      { time:'By 10:30 PM', icon:'😴', name:'Sleep', desc:'Pitta needs 6–8 hours. Sleep before 11 PM — the Pitta time of night (10 PM–2 AM) is for liver detox, not mental work. Keep the bedroom cool and ventilated.' },
-    ],
-    tips: [
-      { t:'Morning Herb', v:'Amalaki (amla) in water or Brahmi with warm milk cools Pitta, sharpens the mind and protects the liver.' },
-      { t:'Foods to Favour', v:'Coconut water, sweet fruits, coriander, fennel, cucumber, ghee, sweet lassi, mint, pomegranate.' },
-      { t:'Foods to Avoid', v:'Chilli, fermented foods, sour citrus, tomato ketchup, vinegar, alcohol, excessive salt, fried foods.' },
-      { t:'Therapy Tip', v:'Virechana (therapeutic purgation) seasonally and Takradhara or Shirodhara monthly keeps Pitta cool and clear.' },
-    ]
-  },
-  K: {
-    label: 'Kapha', icon: '🌊',
-    sub: 'Earth & Water · Stability & Compassion',
-    color: 'rgba(34,197,94,0.08)',
-    border: '#22c55e',
-    schedule: [
-      { time:'5:00–5:30 AM', section:'Morning', icon:'🌅', name:'Early Rise (Before Kapha Time)', desc:'Rising before 6 AM is critical for Kapha — the hours 6–10 AM are Kapha-dominant and cause heaviness if you sleep through them. Rise with energy and purpose.' },
-      { time:'5:30–5:45 AM', icon:'🌊', name:'Dry Brushing & Tongue Scraping', desc:'Dry brush the skin with a natural bristle brush to stimulate lymph and circulation. Scrape the tongue with copper scraper to remove Kapha ama (toxins).' },
-      { time:'5:45–6:00 AM', icon:'💧', name:'Hot Ginger Water', desc:'Drink 2 glasses of hot water with fresh ginger slices. Add a pinch of black pepper and honey (never cook honey). This kindles Agni and clears morning Kapha sluggishness.' },
-      { time:'6:00–7:00 AM', icon:'🏃', name:'Vigorous Exercise (Essential for Kapha)', desc:'Exercise is non-negotiable for Kapha. Do 30–45 min of vigorous movement — brisk walk, jogging, Surya Namaskar (12 rounds), cycling, or Vinyasa yoga. Kapalabhati pranayama: 5 min.' },
-      { time:'7:00–7:20 AM', icon:'🛁', name:'Warm Bath (Not Hot)', desc:'Bathe after exercise. Use stimulating herbs — neem, camphor, eucalyptus, or dry-herbal scrubs. Avoid long hot baths which increase Kapha lethargy.' },
-      { time:'7:30–8:00 AM', icon:'🥗', name:'Light, Spiced Breakfast', desc:'Kapha should eat the lightest meal at breakfast or skip it if not hungry. Ideal: ginger lemon tea with honey, spiced oats, or a small fruit. Avoid dairy, sweets, or heavy foods.' },
-      { time:'9:00 AM–12:00 PM', section:'Daytime', icon:'📋', name:'Productive Morning Work', desc:'Kapha\'s Pitta-supported morning is the most productive time. Schedule demanding tasks now before the afternoon heaviness sets in. Avoid procrastinating.' },
-      { time:'12:00–1:00 PM', icon:'🍽️', name:'Main Meal (Warm & Light)', desc:'Largest meal but keep it light for Kapha. Warm, spiced, dry foods: millets, lentils with trikatu, leafy greens, ginger pickle, thin buttermilk. Avoid heavy curries or sweets.' },
-      { time:'1:00–2:00 PM', icon:'🚶', name:'Post-Lunch Walk (Mandatory)', desc:'A 20–30 min brisk walk after lunch prevents Kapha accumulation. Never nap after lunch — this increases Kapha heaviness, weight, and congestion significantly.' },
-      { time:'3:00–6:00 PM', section:'Evening', icon:'✅', name:'Task Completion & Social Time', desc:'Kapha\'s social and warm nature flourishes now. Complete unfinished tasks. Connect with friends. Keep moving — take stairs, stand while working, avoid extended sitting.' },
-      { time:'6:00–6:30 PM', icon:'🧘‍♀️', name:'Evening Yoga & Breath', desc:'Dynamic yoga — twists, backbends, inversions. Bhastrika pranayama (bellows breath) for 5 min to clear congestion and re-energize. Avoid gentle/slow yoga in evenings.' },
-      { time:'7:00–7:30 PM', icon:'🥗', name:'Lightest Dinner', desc:'Small, early, and light dinner for Kapha. Warm vegetable soup, lentil broth, or stir-fried vegetables with ginger. Avoid eating after 7:30 PM. No dairy or sweets.' },
-      { time:'8:30–9:30 PM', section:'Night', icon:'🌙', name:'Stimulating Wind-Down', desc:'Read something inspiring, plan tomorrow with clarity, or do light stretching. Avoid excessive television or comfort snacking. Mustard oil foot massage to calm and warm.' },
-      { time:'By 10:00 PM', icon:'😴', name:'Sleep', desc:'Kapha needs 6–7 hours only — oversleeping increases Kapha. Maintain strict sleep and wake times. Keep the bedroom well-ventilated. Avoid heavy blankets in warm weather.' },
-    ],
-    tips: [
-      { t:'Morning Herb', v:'Trikatu (ginger, pepper, pippali) in warm honey water or Triphala each morning kindles Agni and clears Kapha accumulation.' },
-      { t:'Foods to Favour', v:'Ginger, turmeric, mustard seeds, millets, leafy greens, legumes, warm spiced teas, light soups, dry-roasted snacks.' },
-      { t:'Foods to Avoid', v:'Dairy (especially cold milk, yogurt, cheese), sweets, fried snacks, wheat, bananas, cold drinks, oily foods.' },
-      { t:'Therapy Tip', v:'Udwartana (dry herbal powder massage) monthly and seasonal Vamana or Virechana keeps Kapha balanced, lean, and energised.' },
-    ]
-  }
-};
-
-function buildDinacharya(){
-  const d = document.getElementById('dpDosha').value;
-  const season = document.getElementById('dpSeason').value;
-  const life = document.getElementById('dpLife').value;
-  if(!d){ alert('Please select your Dosha type to generate your routine.'); return; }
-
-  const info = dpData[d];
-  const header = document.getElementById('dpHeader');
-  header.style.background = info.color;
-  header.style.border = '1.5px solid ' + info.border + '40';
-  header.innerHTML = `<div class="dp-icon">${info.icon}</div><div><div class="dp-label">${info.label} Dinacharya</div><div class="dp-sub">${info.sub}</div></div>`;
-
-  // Build schedule with section headers
-  let currentSection = '';
-  let html = '';
-  info.schedule.forEach(slot => {
-    if(slot.section && slot.section !== currentSection){
-      currentSection = slot.section;
-      const sectionColors = { Morning:'#1B4332', Daytime:'#C9A227', Evening:'#2D6A4F', Night:'#1a1a1a' };
-      html += `<div style="margin:12px 0 4px"><span class="dp-section-header" style="background:${sectionColors[currentSection]||'var(--forest)'}">${currentSection}</span></div>`;
-    }
-    html += `<div class="dp-slot">
-      <div class="dp-time">${slot.time}</div>
-      <div class="dp-act-icon">${slot.icon}</div>
-      <div class="dp-act"><div class="dp-act-name">${slot.name}</div><div class="dp-act-desc">${slot.desc}</div></div>
-    </div>`;
-  });
-
-  // Season-specific adjustment note
-  const seasonNotes = {
-    hot: `<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">☀️ <strong>Summer Adjustment:</strong> Shift outdoor exercise to before 7 AM. Increase coconut water and cooling foods. Reduce oily and spicy items.</div>`,
-    cool: `<div style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">❄️ <strong>Winter Adjustment:</strong> Add extra warm clothing after Abhyanga. Increase sesame and ginger in diet. Go to bed slightly earlier.</div>`,
-    monsoon: `<div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">🌧️ <strong>Monsoon Adjustment:</strong> Avoid outdoor exercise during rain. Boil all water. Include Trikatu in diet. Do Panchakarma now — it's the ideal season.</div>`,
-    normal: ''
-  };
-  const lifeNotes = {
-    desk: `<div style="background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.3);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">💼 <strong>Desk Worker Note:</strong> Set a reminder every 60 minutes to stand, walk, and take 5 deep breaths. Eye gazing into distance every 20 min reduces digital strain.</div>`,
-    active: '', student: '', senior: `<div style="background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.3);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--text-mid)">🧓 <strong>Senior Adjustment:</strong> Replace vigorous exercise with gentle yoga and 30-min morning walks. Focus on Rasayana herbs (Chyawanprash) and midday napping is acceptable.</div>`
-  };
-
-  document.getElementById('dpSchedule').innerHTML = (seasonNotes[season]||'') + (lifeNotes[life]||'') + html;
-  document.getElementById('dpTips').innerHTML = info.tips.map(t => `<div class="dp-tip"><strong>${t.t}</strong><span>${t.v}</span></div>`).join('');
-
-  document.getElementById('dpForm').style.display = 'none';
-  document.getElementById('dpResult').style.display = 'block';
+function calcIdealWeight(){
+  const h=+document.getElementById('iwHeight').value;
+  const g=document.getElementById('iwGender').value;
+  if(!h){alert('Please enter height.');return;}
+  const base=g==='male'?50:45.5;
+  const extra=(h-152.4)/2.54*2.3;
+  const ideal=Math.max(40,base+extra);
+  const low=(ideal-5).toFixed(1);
+  const high=(ideal+5).toFixed(1);
+  const res=document.getElementById('iwResult');
+  res.classList.add('show');
+  document.getElementById('iwValue').textContent=`${low} – ${high} kg`;
+  document.getElementById('iwDesc').textContent=`Your healthy weight range is based on your height. Ayurveda suggests body constitution (Prakriti) also plays a key role. Visit us for personalized guidance.`;
 }
-
-function dpReset(){
-  document.getElementById('dpForm').style.display = 'block';
-  document.getElementById('dpResult').style.display = 'none';
-}
-
-// ====== DETAILED WATER ======
 function calcWater(){
-  const w = +document.getElementById('waterWeight').value;
-  const act = +document.getElementById('waterActivity').value;
-  const climate = +document.getElementById('waterClimate').value;
-  const season = document.getElementById('waterSeason').value;
-  if(!w){ alert('Please enter your weight.'); return; }
-
-  // Base: 35ml per kg
-  let base = (w * 0.035) * act;
-
-  // Climate & condition additions
-  base += +climate;
-  document.querySelectorAll('#waterConditions input:checked').forEach(cb => { base += +cb.value; });
-
-  // Season adjustment
-  const seasonAdj = {normal:0, hot:0.4, cool:-0.2, monsoon:0.1};
-  base = Math.max(1.5, base + (seasonAdj[season] || 0));
-
-  const liters  = base.toFixed(1);
-  const glasses = Math.round(base / 0.25);
-  const ml      = Math.round(base * 1000);
-
-  // Water glass visuals (blue drops)
-  const fullGlasses = Math.min(12, Math.round(base / 0.25));
-  document.getElementById('waterVisual').innerHTML =
-    Array.from({length: fullGlasses}, (_,i) => `<span class="water-glass" title="${(i+1)*250}ml">💧</span>`).join('') +
-    `<span style="font-size:12px;color:var(--text-light);align-self:center"> ≈ ${glasses} glasses</span>`;
-
-  document.getElementById('waterValue').textContent = liters + ' L / day (' + ml + ' ml)';
-
-  // Timing schedule
-  const schedule = [
-    {t:'6:00 AM (Wake up)', v:'2 glasses (500 ml) warm water — ideally copper-vessel stored overnight. This flushes the GI tract and kindles Agni before food.'},
-    {t:'7:30 AM (Pre-breakfast)', v:'1 glass of warm water 30 min before breakfast to prepare the digestive fire. Never drink cold water before meals.'},
-    {t:'10:00–12:00 PM', v:'Sip 1–2 glasses of warm or room-temperature water. Avoid gulping large amounts at once — small sips aid digestion.'},
-    {t:'12:30 PM (Lunch)', v:'A small cup of warm water or buttermilk (takra) during or after lunch supports Pachaka Pitta (digestive enzymes). Avoid large volumes.'},
-    {t:'3:00–5:00 PM', v:'This is Vata time — drink 1–2 glasses to stay hydrated. Herbal teas (cumin-coriander-fennel) are excellent now.'},
-    {t:'6:00–7:00 PM', v:'Half glass of warm water 30 min before dinner. Reduce intake after this to avoid diluting evening digestion.'},
-    {t:'8:00–9:00 PM (Post-dinner)', v:'Warm herbal tea (ginger, tulsi, or CCF tea). Avoid water immediately after dinner — wait 45–60 minutes.'},
-  ];
-  document.getElementById('waterSchedule').innerHTML = schedule.map(s =>
-    `<div class="ws-row"><div class="ws-time">${s.t}</div><div class="ws-text">${s.v}</div></div>`
-  ).join('');
-
-  // Seasonal guidance
-  const seasonGuide = {
-    normal: 'In Vata season (autumn/spring), favour warm water infused with dry ginger and a pinch of rock salt to ground the nervous system. Avoid cold water entirely. Drinking water at moderate temperature prevents Vata aggravation.',
-    hot:    'Summer is Pitta season — stay well-hydrated to prevent heat aggravation. Coconut water, rose water, or mint-infused water are ideal mid-morning. Room-temperature water is preferred over ice-cold, which shocks the digestive fire.',
-    cool:   'In Kapha season (winter), reduce total water intake slightly and always drink warm or hot water. Add ginger, black pepper, or cinnamon to stimulate the sluggish Kapha Agni and prevent congestion and mucus build-up.',
-    monsoon:'Monsoon brings mixed dosha activity — Vata is aggravated while Pitta accumulates. Boil your drinking water and add a pinch of rock salt. Avoid raw, heavy, or fermented drinks. Warm herbal decoctions are recommended.'
-  };
-  document.getElementById('waterDesc').textContent = seasonGuide[season];
-
-  // Herbal infusions
-  const herbs = [
-    'Cumin-Coriander-Fennel (CCF) tea — 1 tsp each per litre of boiled water. Best all-dosha digestive tonic throughout the day.',
-    'Ginger & Tulsi tea — 2–3 cups daily in winter and monsoon season. Kindles Agni and boosts immunity naturally.',
-    'Coriander seed water — soak overnight, drink in morning. Excellent Pitta-cooler; benefits liver and urinary tract.',
-    'Triphala water — 1 tsp in warm water at bedtime. Cleanses the colon, nourishes all seven tissues (Dhatus), and balances all three doshas.',
-  ];
-  document.getElementById('waterHerbs').innerHTML = herbs.map(h => `<div class="wh-item">${h}</div>`).join('');
-
-  document.getElementById('waterResult').classList.add('show');
+  const w=+document.getElementById('waterWeight').value;
+  const a=+document.getElementById('waterActivity').value;
+  if(!w){alert('Please enter weight.');return;}
+  const liters=((w*0.033)*a).toFixed(1);
+  const glasses=Math.round(liters/0.25);
+  const res=document.getElementById('waterResult');
+  res.classList.add('show');
+  document.getElementById('waterValue').textContent=`${liters} L/day`;
+  document.getElementById('waterDesc').innerHTML=`That's approximately <strong>${glasses} glasses</strong> of water per day. In Ayurveda, sipping warm water throughout the day is preferred as it aids digestion (Agni) and flushes Ama (toxins).`;
 }
-
-// Remove old ideal weight function (replaced by dosha test)
-function calcIdealWeight(){ /* deprecated — replaced by Dosha Test */ }
 </script>
 </body>
 </html>
